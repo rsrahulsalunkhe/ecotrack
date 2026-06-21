@@ -8,13 +8,7 @@
  * itself live in appStateCore.ts.
  */
 
-import {
-  useReducer,
-  useMemo,
-  useEffect,
-  useCallback,
-  type ReactNode,
-} from 'react';
+import { useReducer, useMemo, useEffect, useCallback, type ReactNode } from 'react';
 
 import type { AppAction, AppStateContextValue } from './appStateCore';
 
@@ -42,11 +36,7 @@ export function AppStateProvider({ children }: AppStateProviderProps) {
   const [state, rawDispatch] = useReducer(appReducer, null, () => {
     const loaded = loadPersistedState();
     if (loaded) {
-      return buildInitialState(
-        loaded.profile,
-        loaded.habits,
-        loaded.onboardingStatus,
-      );
+      return buildInitialState(loaded.profile, loaded.habits, loaded.onboardingStatus);
     }
     return buildInitialState(DEFAULT_PROFILE, DEFAULT_HABITS, 'pending');
   });
@@ -57,19 +47,12 @@ export function AppStateProvider({ children }: AppStateProviderProps) {
   }, [state]);
 
   // Stable dispatch reference
-  const dispatch = useCallback(
-    (action: AppAction) => rawDispatch(action),
-    [],
-  );
+  const dispatch = useCallback((action: AppAction) => rawDispatch(action), []);
 
   const value = useMemo<AppStateContextValue>(
     () => ({ state, dispatch }),
     [state, dispatch],
   );
 
-  return (
-    <AppStateContext.Provider value={value}>
-      {children}
-    </AppStateContext.Provider>
-  );
+  return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;
 }

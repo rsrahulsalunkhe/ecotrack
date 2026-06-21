@@ -63,12 +63,9 @@ export function useWizard(): WizardState & WizardActions {
   const headingNodeRef = useRef<HTMLHeadingElement | null>(null);
 
   /** Callback ref for step components to attach to their heading */
-  const setStepHeadingRef = useCallback(
-    (node: HTMLHeadingElement | null) => {
-      headingNodeRef.current = node;
-    },
-    [],
-  );
+  const setStepHeadingRef = useCallback((node: HTMLHeadingElement | null) => {
+    headingNodeRef.current = node;
+  }, []);
 
   // Focus the step heading whenever the step changes
   useEffect(() => {
@@ -78,23 +75,20 @@ export function useWizard(): WizardState & WizardActions {
     return () => clearTimeout(timer);
   }, [currentStep]);
 
-  const goNext = useCallback(
-    (validate: () => FieldError[]): boolean => {
-      setHasAttempted(true);
-      const validationErrors = validate();
-      setErrors(validationErrors);
+  const goNext = useCallback((validate: () => FieldError[]): boolean => {
+    setHasAttempted(true);
+    const validationErrors = validate();
+    setErrors(validationErrors);
 
-      if (validationErrors.length > 0) {
-        return false;
-      }
+    if (validationErrors.length > 0) {
+      return false;
+    }
 
-      setCurrentStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
-      setErrors([]);
-      setHasAttempted(false);
-      return true;
-    },
-    [],
-  );
+    setCurrentStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
+    setErrors([]);
+    setHasAttempted(false);
+    return true;
+  }, []);
 
   const goBack = useCallback(() => {
     setCurrentStep((s) => Math.max(s - 1, 0));
@@ -102,12 +96,9 @@ export function useWizard(): WizardState & WizardActions {
     setHasAttempted(false);
   }, []);
 
-  const updateDraft = useCallback(
-    (partial: Partial<UserProfile>) => {
-      setDraft((prev) => ({ ...prev, ...partial }));
-    },
-    [],
-  );
+  const updateDraft = useCallback((partial: Partial<UserProfile>) => {
+    setDraft((prev) => ({ ...prev, ...partial }));
+  }, []);
 
   const getProfile = useCallback(() => draft, [draft]);
 

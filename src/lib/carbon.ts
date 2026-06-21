@@ -12,9 +12,7 @@ export function formatCo2(kg: number): string {
 }
 
 /** Get a color class based on impact level */
-export function impactColor(
-  level: 'low' | 'medium' | 'high',
-): string {
+export function impactColor(level: 'low' | 'medium' | 'high'): string {
   const colors: Record<string, string> = {
     low: 'text-emerald-400',
     medium: 'text-amber-400',
@@ -24,9 +22,7 @@ export function impactColor(
 }
 
 /** Category label mapping */
-export function categoryLabel(
-  category: string,
-): string {
+export function categoryLabel(category: string): string {
   const labels: Record<string, string> = {
     transport: '🚗 Transport',
     food: '🍽️ Food',

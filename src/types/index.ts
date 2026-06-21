@@ -24,17 +24,17 @@ export type TransportMode =
 
 /** Dietary pattern — affects food-related emissions */
 export type DietType =
-  | 'veg'           // lacto-vegetarian (Indian context)
-  | 'egg'           // ovo-lacto-vegetarian
-  | 'non-veg-low'   // non-veg 1–2 times/week
+  | 'veg' // lacto-vegetarian (Indian context)
+  | 'egg' // ovo-lacto-vegetarian
+  | 'non-veg-low' // non-veg 1–2 times/week
   | 'non-veg-high'; // non-veg daily / most meals
 
 /** Cooking fuel type used at home */
 export type CookingFuel =
   | 'lpg'
-  | 'png'        // piped natural gas
+  | 'png' // piped natural gas
   | 'electric'
-  | 'biomass';   // wood / cow dung — rural India
+  | 'biomass'; // wood / cow dung — rural India
 
 /**
  * User profile collected during onboarding.
@@ -147,12 +147,7 @@ export interface ActivityEntry {
 }
 
 /** Supported activity categories */
-export type ActivityCategory =
-  | 'transport'
-  | 'food'
-  | 'energy'
-  | 'shopping'
-  | 'digital';
+export type ActivityCategory = 'transport' | 'food' | 'energy' | 'shopping' | 'digital';
 
 /** Summary stats for the dashboard */
 export interface FootprintSummary {

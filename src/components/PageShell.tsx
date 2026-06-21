@@ -14,9 +14,7 @@ export function PageShell({ title, subtitle, children }: PageShellProps) {
         <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
           {title}
         </h1>
-        {subtitle && (
-          <p className="mt-2 text-base text-slate-400">{subtitle}</p>
-        )}
+        {subtitle && <p className="mt-2 text-base text-slate-400">{subtitle}</p>}
       </div>
       {children}
     </main>

@@ -20,7 +20,10 @@ export function validateNonNegativeNumber(
     return { field: fieldName, message: `${fieldName} must be 0 or greater.` };
   }
   if (value > max) {
-    return { field: fieldName, message: `${fieldName} seems too high (max ${max.toLocaleString()}).` };
+    return {
+      field: fieldName,
+      message: `${fieldName} seems too high (max ${max.toLocaleString()}).`,
+    };
   }
   return null;
 }
@@ -41,9 +44,7 @@ export function validatePositiveInt(
 }
 
 /** Validate the transport step fields. */
-export function validateTransportStep(
-  weeklyKm: number,
-): FieldError[] {
+export function validateTransportStep(weeklyKm: number): FieldError[] {
   const errors: FieldError[] = [];
   const e = validateNonNegativeNumber(weeklyKm, 'Weekly distance', 5000);
   if (e) errors.push(e);
@@ -80,7 +81,11 @@ export function validateTravelStep(
   const e1 = validateNonNegativeNumber(domesticFlights, 'Domestic flights', 200);
   if (e1) errors.push(e1);
 
-  const e2 = validateNonNegativeNumber(internationalFlights, 'International flights', 100);
+  const e2 = validateNonNegativeNumber(
+    internationalFlights,
+    'International flights',
+    100,
+  );
   if (e2) errors.push(e2);
 
   const e3 = validatePositiveInt(householdSize, 'Household size', 20);
@@ -90,9 +95,6 @@ export function validateTravelStep(
 }
 
 /** Get error message for a specific field, or undefined. */
-export function getFieldError(
-  errors: FieldError[],
-  field: string,
-): string | undefined {
+export function getFieldError(errors: FieldError[], field: string): string | undefined {
   return errors.find((e) => e.field === field)?.message;
 }

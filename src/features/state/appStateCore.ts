@@ -9,7 +9,6 @@ import type { UserProfile, FootprintBreakdown, Habit } from '@/types';
 import { calculateFootprint } from '@/lib/calculator';
 import { createContext, type Dispatch } from 'react';
 
-
 // ─────────────────────────────────────────────
 // 1. State shape
 // ─────────────────────────────────────────────
@@ -134,9 +133,7 @@ export function appReducer(state: AppState, action: AppAction): AppState {
     case 'REMOVE_HABIT':
       return {
         ...state,
-        habits: state.habits.filter(
-          (h) => h.id !== action.payload.habitId,
-        ),
+        habits: state.habits.filter((h) => h.id !== action.payload.habitId),
       };
 
     case 'RESET_ALL':
@@ -172,13 +169,9 @@ function isValidPersistedState(data: unknown): data is PersistedState {
   const obj = data as Record<string, unknown>;
 
   if (obj['version'] !== 1) return false;
-  if (
-    obj['onboardingStatus'] !== 'pending' &&
-    obj['onboardingStatus'] !== 'complete'
-  )
+  if (obj['onboardingStatus'] !== 'pending' && obj['onboardingStatus'] !== 'complete')
     return false;
-  if (typeof obj['profile'] !== 'object' || obj['profile'] === null)
-    return false;
+  if (typeof obj['profile'] !== 'object' || obj['profile'] === null) return false;
   if (!Array.isArray(obj['habits'])) return false;
 
   // Shallow check on profile shape (catch gross corruption)
@@ -217,8 +210,7 @@ export function loadPersistedState(): {
       lpgCylindersPerMonth: parsed.profile.lpgCylindersPerMonth ?? 0,
       dietType: parsed.profile.dietType,
       domesticFlightsPerYear: parsed.profile.domesticFlightsPerYear ?? 0,
-      internationalFlightsPerYear:
-        parsed.profile.internationalFlightsPerYear ?? 0,
+      internationalFlightsPerYear: parsed.profile.internationalFlightsPerYear ?? 0,
       householdSize: parsed.profile.householdSize,
     };
 
@@ -262,4 +254,3 @@ export interface AppStateContextValue {
 }
 
 export const AppStateContext = createContext<AppStateContextValue | null>(null);
-

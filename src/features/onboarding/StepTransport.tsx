@@ -15,11 +15,19 @@ import {
 
 const TRANSPORT_OPTIONS: RadioOption[] = [
   { value: 'two-wheeler', label: '🏍️ Two-Wheeler', description: 'Scooter or motorcycle' },
-  { value: 'car-petrol', label: '🚗 Car (Petrol)', description: 'Petrol hatchback/sedan' },
+  {
+    value: 'car-petrol',
+    label: '🚗 Car (Petrol)',
+    description: 'Petrol hatchback/sedan',
+  },
   { value: 'car-diesel', label: '🚙 Car (Diesel)', description: 'Diesel sedan/SUV' },
   { value: 'car-cng', label: '⛽ Car (CNG)', description: 'CNG-fitted vehicle' },
   { value: 'car-electric', label: '🔌 Car (Electric)', description: 'Battery EV' },
-  { value: 'auto-rickshaw', label: '🛺 Auto-Rickshaw', description: 'Shared or personal' },
+  {
+    value: 'auto-rickshaw',
+    label: '🛺 Auto-Rickshaw',
+    description: 'Shared or personal',
+  },
   { value: 'bus', label: '🚌 Bus', description: 'Public bus' },
   { value: 'metro', label: '🚇 Metro', description: 'Metro rail' },
   { value: 'bicycle', label: '🚲 Bicycle', description: 'Zero emissions!' },
@@ -64,9 +72,7 @@ export function StepTransport({
 
       <div className="space-y-6">
         <div>
-          <p className="mb-2 text-sm font-medium text-slate-300">
-            Transport mode
-          </p>
+          <p className="mb-2 text-sm font-medium text-slate-300">Transport mode</p>
           <RadioGroup
             name="transportMode"
             value={draft.transportMode}

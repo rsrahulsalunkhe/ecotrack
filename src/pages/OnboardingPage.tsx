@@ -112,9 +112,7 @@ export function OnboardingPage() {
         {FEATURES.map((feature) => (
           <Card key={feature.title} glow>
             <span className="mb-3 block text-3xl">{feature.icon}</span>
-            <h3 className="mb-1.5 text-base font-semibold text-white">
-              {feature.title}
-            </h3>
+            <h3 className="mb-1.5 text-base font-semibold text-white">{feature.title}</h3>
             <p className="text-sm leading-relaxed text-slate-400">
               {feature.description}
             </p>

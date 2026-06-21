@@ -31,10 +31,7 @@ export function DashboardPage() {
   ];
 
   return (
-    <PageShell
-      title="Dashboard"
-      subtitle="Your carbon footprint at a glance"
-    >
+    <PageShell title="Dashboard" subtitle="Your carbon footprint at a glance">
       {/* Stats grid */}
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
@@ -48,9 +45,7 @@ export function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Category breakdown */}
         <Card>
-          <h2 className="mb-1 text-lg font-semibold text-white">
-            Footprint Breakdown
-          </h2>
+          <h2 className="mb-1 text-lg font-semibold text-white">Footprint Breakdown</h2>
           <p className="mb-4 text-sm text-slate-400">{rating.description}</p>
           <div className="space-y-3" aria-hidden="true">
             {categories.map((cat) => {
@@ -84,9 +79,7 @@ export function DashboardPage() {
 
         {/* Benchmark comparison */}
         <Card>
-          <h2 className="mb-4 text-lg font-semibold text-white">
-            How You Compare
-          </h2>
+          <h2 className="mb-4 text-lg font-semibold text-white">How You Compare</h2>
           <div className="space-y-3">
             {benchmarks.map((b) => (
               <div

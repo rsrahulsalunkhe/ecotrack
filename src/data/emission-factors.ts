@@ -19,11 +19,7 @@
  * Last reviewed: 2024-12 (static snapshot — no runtime updates)
  */
 
-import type {
-  TransportMode,
-  DietType,
-  CookingFuel,
-} from '@/types';
+import type { TransportMode, DietType, CookingFuel } from '@/types';
 
 // ─────────────────────────────────────────────
 // 1. ELECTRICITY
@@ -107,25 +103,25 @@ export const TRANSPORT_KG_CO2E_PER_KM: Record<TransportMode, number> = {
    * Vehicle factor ~0.8 kg/km ÷ 40 ≈ 0.020
    * Source: [GHG-P] public transport; UITP India data
    */
-  'bus': 0.02,
+  bus: 0.02,
 
   /**
    * Metro rail (electric, average occupancy ~150 per coach, 6 coaches)
    * Very low per-passenger-km due to high occupancy + electric traction.
    * Source: [IEA] urban rail benchmarks; Delhi Metro sustainability report
    */
-  'metro': 0.011,
+  metro: 0.011,
 
   /**
    * Bicycle — zero direct emissions.
    * Lifecycle manufacturing emissions exist but are excluded from this model.
    */
-  'bicycle': 0,
+  bicycle: 0,
 
   /**
    * Walking — zero emissions.
    */
-  'walk': 0,
+  walk: 0,
 };
 
 // ─────────────────────────────────────────────
@@ -228,10 +224,10 @@ export const LPG_KG_CO2E_PER_KG = 2.98;
  */
 export const DIET_KG_CO2E_PER_YEAR: Record<DietType, number> = {
   /** Lacto-vegetarian (most common Indian vegetarian) */
-  'veg': 800,
+  veg: 800,
 
   /** Ovo-lacto-vegetarian (eggs added) */
-  'egg': 900,
+  egg: 900,
 
   /** Non-veg 1–2 times/week (chicken, fish) */
   'non-veg-low': 1100,

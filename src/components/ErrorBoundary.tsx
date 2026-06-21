@@ -11,7 +11,7 @@ interface State {
 
 export class ErrorBoundary extends Component<Props, State> {
   public state: State = {
-    hasError: false
+    hasError: false,
   };
 
   public static getDerivedStateFromError(error: Error): State {
@@ -32,7 +32,8 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
             <h1 className="mb-2 text-2xl font-bold">Something went wrong</h1>
             <p className="mb-6 text-slate-400">
-              We've encountered an unexpected error. Please refresh the page or try again later.
+              We've encountered an unexpected error. Please refresh the page or try again
+              later.
             </p>
             <button
               onClick={() => window.location.reload()}

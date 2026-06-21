@@ -37,13 +37,7 @@ interface StepFoodProps {
   onBack: () => void;
 }
 
-export function StepFood({
-  draft,
-  headingRef,
-  onUpdate,
-  onNext,
-  onBack,
-}: StepFoodProps) {
+export function StepFood({ draft, headingRef, onUpdate, onNext, onBack }: StepFoodProps) {
   const validate = (): FieldError[] => [];
 
   return (

@@ -26,8 +26,7 @@ const SCENARIOS: SimulatorScenario[] = [
   {
     id: '3',
     title: 'Switch to renewable energy',
-    description:
-      'Move your home electricity to a 100% renewable tariff.',
+    description: 'Move your home electricity to a 100% renewable tariff.',
     baselineCo2Kg: 250,
     alternativeCo2Kg: 25,
     category: 'energy',
@@ -35,8 +34,7 @@ const SCENARIOS: SimulatorScenario[] = [
   {
     id: '4',
     title: 'Capsule wardrobe challenge',
-    description:
-      'Buy no new clothing for 3 months. Repair and reuse what you have.',
+    description: 'Buy no new clothing for 3 months. Repair and reuse what you have.',
     baselineCo2Kg: 60,
     alternativeCo2Kg: 5,
     category: 'shopping',
@@ -63,20 +61,14 @@ export function SimulatorPage() {
                 <span className="text-base">
                   {categoryLabel(scenario.category).split(' ')[0]}
                 </span>
-                <h3 className="text-base font-semibold text-white">
-                  {scenario.title}
-                </h3>
+                <h3 className="text-base font-semibold text-white">{scenario.title}</h3>
               </div>
-              <p className="mb-4 text-sm text-slate-400">
-                {scenario.description}
-              </p>
+              <p className="mb-4 text-sm text-slate-400">{scenario.description}</p>
 
               {/* Comparison bar */}
               <div className="mb-4 space-y-2">
                 <div className="flex items-center gap-3">
-                  <span className="w-20 shrink-0 text-xs text-slate-500">
-                    Current
-                  </span>
+                  <span className="w-20 shrink-0 text-xs text-slate-500">Current</span>
                   <div className="h-3 flex-1 overflow-hidden rounded-full bg-white/10">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-rose-500 to-rose-400 transition-all duration-700"
@@ -100,17 +92,13 @@ export function SimulatorPage() {
                     />
                   </div>
                   <span className="w-20 shrink-0 text-right text-xs font-medium text-emerald-400">
-                    {isActive
-                      ? formatCo2(scenario.alternativeCo2Kg)
-                      : '—'}
+                    {isActive ? formatCo2(scenario.alternativeCo2Kg) : '—'}
                   </span>
                 </div>
               </div>
 
               <button
-                onClick={() =>
-                  setActiveId(isActive ? null : scenario.id)
-                }
+                onClick={() => setActiveId(isActive ? null : scenario.id)}
                 className={`w-full rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
                   isActive
                     ? 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/20'

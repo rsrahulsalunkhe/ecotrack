@@ -33,15 +33,11 @@ export function StepTravel({
       draft.householdSize,
     );
 
-  const domError = hasAttempted
-    ? getFieldError(errors, 'Domestic flights')
-    : undefined;
+  const domError = hasAttempted ? getFieldError(errors, 'Domestic flights') : undefined;
   const intlError = hasAttempted
     ? getFieldError(errors, 'International flights')
     : undefined;
-  const hhError = hasAttempted
-    ? getFieldError(errors, 'Household size')
-    : undefined;
+  const hhError = hasAttempted ? getFieldError(errors, 'Household size') : undefined;
 
   return (
     <div>

@@ -75,10 +75,7 @@ export function HabitsPage() {
     .reduce((sum, h) => sum + h.co2SavedKgPerDay, 0);
 
   return (
-    <PageShell
-      title="Habit Tracker"
-      subtitle="Build sustainable daily habits"
-    >
+    <PageShell title="Habit Tracker" subtitle="Build sustainable daily habits">
       {/* Summary bar */}
       <div className="mb-6 flex flex-wrap items-center gap-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 px-6 py-4">
         <div className="flex items-center gap-2">
@@ -99,9 +96,7 @@ export function HabitsPage() {
             <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
               Est. Daily Savings
             </p>
-            <p className="text-xl font-bold text-emerald-400">
-              {formatCo2(totalSaved)}
-            </p>
+            <p className="text-xl font-bold text-emerald-400">{formatCo2(totalSaved)}</p>
           </div>
         </div>
       </div>
@@ -115,9 +110,7 @@ export function HabitsPage() {
                 <span className="text-base">
                   {categoryLabel(habit.category).split(' ')[0]}
                 </span>
-                <h3 className="text-base font-semibold text-white">
-                  {habit.title}
-                </h3>
+                <h3 className="text-base font-semibold text-white">{habit.title}</h3>
               </div>
               {habit.isActive && habit.streak > 0 && (
                 <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-400">

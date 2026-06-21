@@ -24,6 +24,7 @@ import {
   INTERNATIONAL_FLIGHT_KG_CO2E,
   OTHER_LIFESTYLE_KG_CO2E_PER_YEAR,
   WEEKS_PER_YEAR,
+  BENCHMARKS,
 } from '@/data/emission-factors';
 
 // ─────────────────────────────────────────────
@@ -93,7 +94,10 @@ export function calcHomeEnergyAnnual(
   if (cookingFuel === 'lpg') {
     // Use precise cylinder-based calculation
     cookingAnnual =
-      clamp0(lpgCylindersPerMonth) * LPG_CYLINDER_WEIGHT_KG * LPG_KG_CO2E_PER_KG * MONTHS_PER_YEAR;
+      clamp0(lpgCylindersPerMonth) *
+      LPG_CYLINDER_WEIGHT_KG *
+      LPG_KG_CO2E_PER_KG *
+      MONTHS_PER_YEAR;
   } else {
     cookingAnnual = COOKING_FUEL_KG_CO2E_PER_MONTH[cookingFuel] * MONTHS_PER_YEAR;
   }
@@ -159,16 +163,11 @@ export function calcOtherAnnual(): number {
  * @param profile - The user's onboarding profile (not mutated)
  * @returns A complete {@link FootprintBreakdown} with all values in kg CO₂e/year
  */
-export function calculateFootprint(
-  profile: UserProfile,
-): FootprintBreakdown {
+export function calculateFootprint(profile: UserProfile): FootprintBreakdown {
   const household = safeHouseholdSize(profile.householdSize);
 
   // ── Individual emissions ──────────────────
-  const transportKgCo2e = calcTransportAnnual(
-    profile.transportMode,
-    profile.weeklyKm,
-  );
+  const transportKgCo2e = calcTransportAnnual(profile.transportMode, profile.weeklyKm);
 
   const foodKgCo2e = calcFoodAnnual(profile.dietType);
 
@@ -246,7 +245,11 @@ export function categoryBreakdown(
 ): ReadonlyArray<{ category: string; label: string; kgCo2e: number }> {
   const entries = [
     { category: 'transport', label: '🚗 Transport', kgCo2e: breakdown.transportKgCo2e },
-    { category: 'home-energy', label: '🏠 Home Energy', kgCo2e: breakdown.homeEnergyKgCo2e },
+    {
+      category: 'home-energy',
+      label: '🏠 Home Energy',
+      kgCo2e: breakdown.homeEnergyKgCo2e,
+    },
     { category: 'food', label: '🍽️ Food', kgCo2e: breakdown.foodKgCo2e },
     { category: 'flights', label: '✈️ Flights', kgCo2e: breakdown.flightsKgCo2e },
     { category: 'other', label: '📦 Other', kgCo2e: breakdown.otherKgCo2e },
@@ -276,17 +279,14 @@ export interface BenchmarkComparison {
 }
 
 /**
- * Well-known benchmarks used for comparison.
- *
- * Values requested by user:
- *   - India average:      ~1.9 t/yr  (1900 kg)
- *   - Global average:     ~4.7 t/yr  (4700 kg)
- *   - 1.5 °C target:      ~2.3 t/yr  (2300 kg) — IPCC SR1.5 per-capita budget
+ * Comparison benchmarks, sourced from the canonical {@link BENCHMARKS}
+ * constants in `emission-factors.ts` so dashboard figures never drift
+ * out of sync with the rest of the app.
  */
 const COMPARISON_BENCHMARKS: ReadonlyArray<{ label: string; kgCo2e: number }> = [
-  { label: 'India Average (~1.9 t/yr)', kgCo2e: 1900 },
-  { label: '1.5 °C Sustainable Target (~2.3 t/yr)', kgCo2e: 2300 },
-  { label: 'Global Average (~4.7 t/yr)', kgCo2e: 4700 },
+  { label: 'India Average', kgCo2e: BENCHMARKS.indiaNationalAvg },
+  { label: 'Paris-Aligned 2030 Target', kgCo2e: BENCHMARKS.parisTarget2030 },
+  { label: 'Global Average', kgCo2e: BENCHMARKS.globalAvg },
 ];
 
 /**
@@ -306,9 +306,7 @@ export function compareToBenchmarks(
   return COMPARISON_BENCHMARKS.map((benchmark) => {
     const differenceKg = userKg - benchmark.kgCo2e;
     const differencePercent =
-      benchmark.kgCo2e === 0
-        ? 0
-        : (differenceKg / benchmark.kgCo2e) * 100;
+      benchmark.kgCo2e === 0 ? 0 : (differenceKg / benchmark.kgCo2e) * 100;
 
     return {
       label: benchmark.label,
@@ -324,8 +322,8 @@ export function compareToBenchmarks(
 /**
  * Get a qualitative rating of the user's footprint.
  *
- * Uses the India average (1900 kg) and 1.5 °C target (2300 kg) as
- * thresholds to produce a simple human-readable verdict.
+ * Uses the canonical {@link BENCHMARKS} (India average, Paris-aligned
+ * 2030 target, global average) as thresholds for a human-readable verdict.
  *
  * @param userAnnualKgCo2e - The user's total annual CO₂e in kg
  * @returns A rating object with label, color hint, and description
@@ -337,25 +335,24 @@ export function footprintRating(userAnnualKgCo2e: number): {
 } {
   const kg = clamp0(userAnnualKgCo2e);
 
-  if (kg <= 1500) {
+  if (kg <= BENCHMARKS.indiaNationalAvg * 0.75) {
     return {
       rating: 'low',
       label: 'Low Impact 🌿',
-      description:
-        'Your footprint is well below the India average. Keep it up!',
+      description: 'Your footprint is well below the India average. Keep it up!',
     };
   }
 
-  if (kg <= 2300) {
+  if (kg <= BENCHMARKS.parisTarget2030) {
     return {
       rating: 'moderate',
       label: 'Moderate Impact 🌤️',
       description:
-        'You\'re near the India average and within the 1.5 °C per-capita budget. Small changes can make a big difference.',
+        "You're near the India average and within the Paris-aligned 2030 per-capita budget. Small changes can make a big difference.",
     };
   }
 
-  if (kg <= 4700) {
+  if (kg <= BENCHMARKS.globalAvg) {
     return {
       rating: 'high',
       label: 'Above Average ⚠️',

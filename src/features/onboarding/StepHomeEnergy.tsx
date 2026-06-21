@@ -16,7 +16,11 @@ import {
 const COOKING_FUEL_OPTIONS: RadioOption[] = [
   { value: 'lpg', label: '🔥 LPG Cylinder', description: '14.2 kg domestic cylinder' },
   { value: 'png', label: '🔵 Piped Gas (PNG)', description: 'Piped natural gas' },
-  { value: 'electric', label: '⚡ Electric / Induction', description: 'Induction cooktop' },
+  {
+    value: 'electric',
+    label: '⚡ Electric / Induction',
+    description: 'Induction cooktop',
+  },
   { value: 'biomass', label: '🪵 Biomass', description: 'Wood, cow dung, etc.' },
 ];
 
@@ -46,12 +50,8 @@ export function StepHomeEnergy({
       draft.cookingFuel,
     );
 
-  const elecError = hasAttempted
-    ? getFieldError(errors, 'Electricity usage')
-    : undefined;
-  const lpgError = hasAttempted
-    ? getFieldError(errors, 'LPG cylinders')
-    : undefined;
+  const elecError = hasAttempted ? getFieldError(errors, 'Electricity usage') : undefined;
+  const lpgError = hasAttempted ? getFieldError(errors, 'LPG cylinders') : undefined;
 
   return (
     <div>
@@ -86,9 +86,7 @@ export function StepHomeEnergy({
         </FormField>
 
         <div>
-          <p className="mb-2 text-sm font-medium text-slate-300">
-            Cooking fuel
-          </p>
+          <p className="mb-2 text-sm font-medium text-slate-300">Cooking fuel</p>
           <RadioGroup
             name="cookingFuel"
             value={draft.cookingFuel}

@@ -15,24 +15,24 @@ const TRANSPORT_LABELS: Record<string, string> = {
   'car-cng': '⛽ CNG Car',
   'car-electric': '🔌 Electric Car',
   'auto-rickshaw': '🛺 Auto-Rickshaw',
-  'bus': '🚌 Bus',
-  'metro': '🚇 Metro',
-  'bicycle': '🚲 Bicycle',
-  'walk': '🚶 Walking',
+  bus: '🚌 Bus',
+  metro: '🚇 Metro',
+  bicycle: '🚲 Bicycle',
+  walk: '🚶 Walking',
 };
 
 const DIET_LABELS: Record<string, string> = {
-  'veg': '🥬 Vegetarian',
-  'egg': '🥚 Eggitarian',
+  veg: '🥬 Vegetarian',
+  egg: '🥚 Eggitarian',
   'non-veg-low': '🍗 Non-Veg (Occasional)',
   'non-veg-high': '🥩 Non-Veg (Regular)',
 };
 
 const FUEL_LABELS: Record<string, string> = {
-  'lpg': '🔥 LPG',
-  'png': '🔵 Piped Gas',
-  'electric': '⚡ Electric',
-  'biomass': '🪵 Biomass',
+  lpg: '🔥 LPG',
+  png: '🔵 Piped Gas',
+  electric: '⚡ Electric',
+  biomass: '🪵 Biomass',
 };
 
 interface SummaryRowProps {
@@ -56,12 +56,7 @@ interface StepSummaryProps {
   onFinish: () => void;
 }
 
-export function StepSummary({
-  draft,
-  headingRef,
-  onBack,
-  onFinish,
-}: StepSummaryProps) {
+export function StepSummary({ draft, headingRef, onBack, onFinish }: StepSummaryProps) {
   const footprint = calculateFootprint(draft);
   const categories = categoryBreakdown(footprint);
   const maxKg = categories[0]?.kgCo2e ?? 1;
@@ -98,7 +93,7 @@ export function StepSummary({
             value={
               draft.cookingFuel === 'lpg'
                 ? `${FUEL_LABELS['lpg']} · ${draft.lpgCylindersPerMonth} cyl/month`
-                : FUEL_LABELS[draft.cookingFuel] ?? draft.cookingFuel
+                : (FUEL_LABELS[draft.cookingFuel] ?? draft.cookingFuel)
             }
           />
           <SummaryRow
@@ -123,9 +118,7 @@ export function StepSummary({
         </h3>
         <p className="mb-4 text-3xl font-extrabold text-emerald-400">
           {formatCo2(footprint.totalKgCo2e)}
-          <span className="ml-1 text-base font-medium text-slate-400">
-            / year
-          </span>
+          <span className="ml-1 text-base font-medium text-slate-400">/ year</span>
         </p>
 
         {/* Category bars */}

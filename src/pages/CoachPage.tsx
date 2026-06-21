@@ -59,22 +59,15 @@ function ImpactBadge({ level }: { level: CoachTip['impactLevel'] }) {
 
 export function CoachPage() {
   return (
-    <PageShell
-      title="Eco Coach"
-      subtitle="Personalized tips to lower your footprint"
-    >
+    <PageShell title="Eco Coach" subtitle="Personalized tips to lower your footprint">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {TIPS.map((tip) => (
           <Card key={tip.id} glow>
             <div className="mb-3 flex items-start justify-between gap-2">
-              <h3 className="text-base font-semibold text-white">
-                {tip.title}
-              </h3>
+              <h3 className="text-base font-semibold text-white">{tip.title}</h3>
               <ImpactBadge level={tip.impactLevel} />
             </div>
-            <p className="text-sm leading-relaxed text-slate-400">
-              {tip.body}
-            </p>
+            <p className="text-sm leading-relaxed text-slate-400">{tip.body}</p>
           </Card>
         ))}
       </div>
