@@ -1,23 +1,35 @@
 import { PageShell } from '@/components/PageShell';
 import { Card } from '@/components/Card';
-import { formatCo2, categoryLabel } from '@/lib/carbon';
-
-const MOCK_STATS = [
-  { label: 'This Week', value: formatCo2(42.5), change: '-12%', positive: true },
-  { label: 'Monthly Avg', value: formatCo2(185), change: '+3%', positive: false },
-  { label: 'Top Category', value: '🚗 Transport', change: '48%', positive: false },
-  { label: 'Streak', value: '7 days', change: 'Best!', positive: true },
-];
-
-const RECENT_ACTIVITIES = [
-  { category: 'transport', label: 'Drove to work', co2: 4.2 },
-  { category: 'food', label: 'Vegetarian lunch', co2: 0.8 },
-  { category: 'energy', label: 'Home heating (8h)', co2: 6.1 },
-  { category: 'digital', label: 'Video streaming (3h)', co2: 0.3 },
-  { category: 'shopping', label: 'New jacket', co2: 12.0 },
-];
+import { useAppState } from '@/hooks/useAppState';
+import { formatCo2 } from '@/lib/carbon';
+import {
+  categoryBreakdown,
+  compareToBenchmarks,
+  footprintRating,
+  toMonthly,
+} from '@/lib/calculator';
 
 export function DashboardPage() {
+  const { state } = useAppState();
+  const { footprint } = state;
+
+  const monthly = toMonthly(footprint);
+  const categories = categoryBreakdown(footprint);
+  const benchmarks = compareToBenchmarks(footprint.totalKgCo2e);
+  const rating = footprintRating(footprint.totalKgCo2e);
+  const topCategory = categories[0];
+  const maxKg = topCategory?.kgCo2e ?? 1;
+
+  const stats = [
+    { label: 'Annual Footprint', value: formatCo2(footprint.totalKgCo2e) },
+    { label: 'Monthly Average', value: formatCo2(monthly.totalKgCo2e) },
+    {
+      label: 'Top Category',
+      value: topCategory ? topCategory.label : '—',
+    },
+    { label: 'Overall Rating', value: rating.label },
+  ];
+
   return (
     <PageShell
       title="Dashboard"
@@ -25,52 +37,81 @@ export function DashboardPage() {
     >
       {/* Stats grid */}
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {MOCK_STATS.map((stat) => (
+        {stats.map((stat) => (
           <Card key={stat.label} glow>
             <p className="text-sm font-medium text-slate-400">{stat.label}</p>
             <p className="mt-1 text-2xl font-bold text-white">{stat.value}</p>
-            <p
-              className={`mt-1 text-sm font-medium ${
-                stat.positive ? 'text-emerald-400' : 'text-rose-400'
-              }`}
-            >
-              {stat.change}
-            </p>
           </Card>
         ))}
       </div>
 
-      {/* Recent activity */}
-      <Card>
-        <h2 className="mb-4 text-lg font-semibold text-white">
-          Recent Activity
-        </h2>
-        <div className="space-y-3">
-          {RECENT_ACTIVITIES.map((activity, i) => (
-            <div
-              key={i}
-              className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3 transition-colors hover:bg-white/[0.08]"
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-base">
-                  {categoryLabel(activity.category).split(' ')[0]}
-                </span>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Category breakdown */}
+        <Card>
+          <h2 className="mb-1 text-lg font-semibold text-white">
+            Footprint Breakdown
+          </h2>
+          <p className="mb-4 text-sm text-slate-400">{rating.description}</p>
+          <div className="space-y-3" aria-hidden="true">
+            {categories.map((cat) => {
+              const pct = maxKg > 0 ? (cat.kgCo2e / maxKg) * 100 : 0;
+              return (
+                <div key={cat.category}>
+                  <div className="mb-1 flex items-center justify-between text-xs">
+                    <span className="text-slate-400">{cat.label}</span>
+                    <span className="font-medium text-slate-300">
+                      {formatCo2(cat.kgCo2e)}/yr
+                    </span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700"
+                      style={{ width: `${Math.max(pct, 2)}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <ul className="sr-only">
+            {categories.map((cat) => (
+              <li key={cat.category}>
+                {cat.label}: {formatCo2(cat.kgCo2e)} per year
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        {/* Benchmark comparison */}
+        <Card>
+          <h2 className="mb-4 text-lg font-semibold text-white">
+            How You Compare
+          </h2>
+          <div className="space-y-3">
+            {benchmarks.map((b) => (
+              <div
+                key={b.label}
+                className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-3"
+              >
                 <div>
-                  <p className="text-sm font-medium text-white">
-                    {activity.label}
-                  </p>
+                  <p className="text-sm font-medium text-white">{b.label}</p>
                   <p className="text-xs text-slate-500">
-                    {categoryLabel(activity.category)}
+                    {formatCo2(b.benchmarkKgCo2e)}/yr benchmark
                   </p>
                 </div>
+                <span
+                  className={`text-sm font-semibold ${
+                    b.isBelow ? 'text-emerald-400' : 'text-rose-400'
+                  }`}
+                >
+                  {b.isBelow ? '−' : '+'}
+                  {Math.abs(b.differencePercent)}%
+                </span>
               </div>
-              <span className="text-sm font-semibold text-slate-300">
-                {formatCo2(activity.co2)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </Card>
+            ))}
+          </div>
+        </Card>
+      </div>
     </PageShell>
   );
 }

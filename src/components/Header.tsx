@@ -8,9 +8,13 @@ export function Header() {
         {/* Logo */}
         <NavLink
           to="/"
+          aria-label="EcoTrack home"
           className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-white transition-colors hover:text-emerald-400"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-base shadow-lg shadow-emerald-500/20 transition-transform group-hover:scale-110">
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-base shadow-lg shadow-emerald-500/20 transition-transform group-hover:scale-110"
+          >
             🌱
           </span>
           <span className="hidden sm:inline">EcoTrack</span>
@@ -22,6 +26,7 @@ export function Header() {
             <NavLink
               key={item.path}
               to={item.path}
+              aria-label={item.label}
               className={({ isActive }) =>
                 `relative flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
                   isActive
@@ -30,7 +35,9 @@ export function Header() {
                 }`
               }
             >
-              <span className="text-base">{item.icon}</span>
+              <span aria-hidden="true" className="text-base">
+                {item.icon}
+              </span>
               <span className="hidden md:inline">{item.label}</span>
             </NavLink>
           ))}
